@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruleta de la valentía · Agenda Liora 2027</title>
+<meta name="description" content="Agenda Liora 2027 · Gira la ruleta y descubre algo para hacer por primera vez. Una vuelta por semana durante julio.">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Quicksand:wght@500;600;700&family=Sour+Gummy:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fef9f6;--soft:#e9e3f2;--pink:#ff77c3;--blue:#74c5fd;--wis:#bc94d2;--honey:#f0bf4c;--navy:#33416e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{color:var(--ink);font:16px/1.45 Quicksand,system-ui,sans-serif;background:#0b0b0f;display:grid;place-items:center;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Formato historia 9:16: ocupa toda la pantalla del celular; en compu se ve como un celular centrado */
+.story{position:relative;height:100vh;height:100dvh;width:min(100vw,calc(100dvh*9/16));overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
+  padding:calc(env(safe-area-inset-top) + 3.2dvh) 5% calc(env(safe-area-inset-bottom) + 6dvh)}
+.story::before{content:"";position:absolute;inset:0;background:url(assets/fondo.jpg) center 40%/cover no-repeat;opacity:.42;z-index:-2}
+.story::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,11,15,.7),rgba(11,11,15,.15) 28%,rgba(11,11,15,.15) 60%,rgba(11,11,15,.75));z-index:-1}
+@media (min-aspect-ratio:10/16){.story{border-radius:22px;height:min(100dvh,920px);width:min(100vw,calc(min(100dvh,920px)*9/16));box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 60px rgba(0,0,0,.6)}}
+
+.top{width:100%}
+.tag{font-weight:600;font-size:clamp(11px,1.6dvh,14px);color:var(--soft);margin:0}
+h1{font-family:'Sour Gummy',Quicksand,sans-serif;font-weight:500;font-size:clamp(28px,5.4dvh,48px);line-height:1;margin:.6dvh 0 .4dvh}
+h1 span:nth-child(4n+1){color:var(--wis)}h1 span:nth-child(4n+2){color:var(--pink)}h1 span:nth-child(4n+3){color:var(--blue)}h1 span:nth-child(4n){color:var(--honey)}
+.sub{font-family:'DM Serif Text',serif;font-style:italic;font-size:clamp(14px,2.3dvh,20px);margin:0}
+
+.wheel{position:relative;width:min(88%,46dvh);aspect-ratio:1}
+#rueda{width:100%;height:100%;transition:transform 4.6s cubic-bezier(.12,.72,.08,1);filter:drop-shadow(0 0 22px rgba(240,191,76,.35))}
+.pin{position:absolute;left:50%;top:-1.2dvh;transform:translateX(-50%);width:0;height:0;border-left:2dvh solid transparent;border-right:2dvh solid transparent;border-top:3.6dvh solid var(--honey);filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));z-index:2}
+
+.bottom{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.4dvh}
+button{font:700 clamp(16px,2.3dvh,19px) Quicksand,sans-serif;color:var(--navy);background:var(--honey);border:0;border-radius:999px;padding:1.4dvh 11%;min-height:46px;cursor:pointer;box-shadow:0 0 24px rgba(240,191,76,.45)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button:disabled{opacity:.6;cursor:default}
+.res{width:100%;background:rgba(20,20,30,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(254,249,246,.18);border-radius:18px;padding:1.6dvh 5%;min-height:11dvh;display:flex;flex-direction:column;justify-content:center}
+.res small{display:block;font-weight:600;font-size:clamp(12px,1.8dvh,15px);color:var(--soft)}
+.res strong{display:block;font-family:'DM Serif Text',serif;font-weight:400;font-size:clamp(18px,3dvh,26px);line-height:1.15;margin-top:.4dvh;color:var(--honey)}
+.res strong:empty{display:none}
+.nota{font-size:clamp(11px,1.6dvh,13.5px);color:var(--soft);margin:0}
+.firma{height:clamp(28px,4.4dvh,42px);width:auto;opacity:.95;margin-top:.6dvh}
+</style>
+</head>
+<body>
+<main class="story">
+  <header class="top">
+    <p class="tag">Agenda 2027 · Liora · Julio · Valentía</p>
+    <h1 id="titulo">Ruleta de la valentía</h1>
+    <p class="sub">Una primera vez por semana. ¿Te animas?</p>
+  </header>
+
+  <div class="wheel">
+    <div class="pin" aria-hidden="true"></div>
+    <svg id="rueda" viewBox="-110 -110 220 220" role="img" aria-label="Ruleta con ocho actividades para hacer por primera vez"></svg>
+  </div>
+
+  <footer class="bottom">
+    <button id="girar" type="button">Girar</button>
+    <div class="res" aria-live="polite">
+      <small id="resLab">Toca “Girar” y descubre tu primera vez de esta semana</small>
+      <strong id="resTxt"></strong>
+    </div>
+    <p class="nota">1 vuelta por semana · colorea la estrella en tu agenda cuando lo hayas completado</p>
+    <img class="firma" src="assets/logo-saikoma.png" alt="Saikoma" width="315" height="174">
+  </footer>
+</main>
+
+<script>
+{
+  // ✏️ Para cambiar las actividades, edita solo esta lista (mismo orden que en la agenda impresa).
+  const ACTIVIDADES = [
+    'Prueba una comida que nunca probaste',
+    'Ve al cine o a un café sin compañía',
+    'Habla con alguien nuevo',
+    'Haz un picnic contigo misma',
+    'Visita un lugar que no conoces',
+    'Sal a caminar y admira tu alrededor',
+    'Anímate a bailar o cantar frente a otros',
+    'Escríbele a alguien que admiras'
+  ];
+  const COLORES = ['#ff77c3', '#74c5fd', '#bc94d2', '#f0bf4c'];
+
+  // Título con una letra de cada color
+  const t = document.getElementById('titulo');
+  t.innerHTML = [...t.textContent].map(c => c === ' ' ? ' ' : `<span>${c}</span>`).join('');
+
+  // Dibujo de la ruleta
+  const svg = document.getElementById('rueda'), n = ACTIVIDADES.length, paso = 360 / n, R = 100;
+  const pt = (a, r) => { const x = (a - 90) * Math.PI / 180; return [(r * Math.cos(x)).toFixed(2), (r * Math.sin(x)).toFixed(2)]; };
+  const cortar = s => { const o = []; let l = ''; for (const w of s.split(' ')) { if ((l + ' ' + w).trim().length > 15 && l) { o.push(l); l = w; } else l = (l + ' ' + w).trim(); } o.push(l); return o; };
+  let h = '';
+  ACTIVIDADES.forEach((a, i) => {
+    const a0 = i * paso, a1 = a0 + paso, [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), mid = a0 + paso / 2;
+    h += `<path d="M0,0 L${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} Z" fill="${COLORES[i % 4]}" stroke="#fef9f6" stroke-width="1.5"/>`;
+    const lineas = cortar(a);
+    h += `<g transform="rotate(${mid - 90}) translate(52,0)"><text text-anchor="middle" dominant-baseline="middle" font-family="Quicksand,sans-serif" font-weight="700" font-size="6.6" fill="#33416e">${lineas.map((l, k) => `<tspan x="0" dy="${k ? 7.8 : -(lineas.length - 1) * 3.9}">${l}</tspan>`).join('')}</text></g>`;
+    h += `<g transform="rotate(${mid}) translate(0,-90)"><path d="M0,-5 L1.5,-1.6 5,-1.5 2.3,.8 3.1,4.3 0,2.4 -3.1,4.3 -2.3,.8 -5,-1.5 -1.5,-1.6Z" fill="#fef9f6" stroke="#33416e" stroke-width=".7"/></g>`;
+  });
+  h += `<circle r="${R}" fill="none" stroke="#fef9f6" stroke-width="2.4"/><circle r="17" fill="#33416e"/><circle r="11" fill="#f0bf4c"/>`;
+  svg.innerHTML = h;
+
+  // Giro
+  let rot = 0;
+  const btn = document.getElementById('girar'), lab = document.getElementById('resLab'), txt = document.getElementById('resTxt');
+  btn.addEventListener('click', () => {
+    const k = Math.floor(Math.random() * n);
+    const destino = 360 - (k * paso + paso / 2) + (Math.random() - .5) * paso * .6;
+    rot += 360 * 5 + ((destino - rot % 360) + 360) % 360;
+    btn.disabled = true; lab.textContent = 'Girando…'; txt.textContent = '';
+    svg.style.transform = `rotate(${rot}deg)`;
+    const listo = () => { btn.disabled = false; lab.textContent = 'Tu primera vez de esta semana:'; txt.textContent = ACTIVIDADES[k]; };
+    matchMedia('(prefers-reduced-motion: reduce)').matches ? listo() : setTimeout(listo, 4700);
+  });
+}
+</script>
+</body>
+</html>
